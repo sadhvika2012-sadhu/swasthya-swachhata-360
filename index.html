@@ -1,0 +1,1001 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Swasthya & Swachhata 360</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root {
+  --navy:#102c4b;
+  --teal:#087e75;
+  --green:#168653;
+  --bg:#eef3f7;
+  --white:#fff;
+  --muted:#64748b;
+  --border:#dce5ec;
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  font-family:Arial,"Noto Sans Tamil",sans-serif;
+  background:var(--bg);
+  color:#183149;
+}
+
+header {
+  background:linear-gradient(110deg,#102c4b,#087e75);
+  color:white;
+  padding:24px 5%;
+}
+
+.header-row {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.logo {
+  font-size:38px;
+}
+
+header h1 {font-size:25px}
+header p {margin-top:7px;color:#d5eeee}
+
+.lang {
+  border:1px solid white;
+  color:white;
+  background:transparent;
+  border-radius:8px;
+  padding:10px 17px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+nav {
+  background:#153d55;
+  display:flex;
+  flex-wrap:wrap;
+  gap:5px;
+  justify-content:center;
+  padding:9px;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+
+nav button {
+  color:white;
+  background:transparent;
+  border:0;
+  border-radius:6px;
+  padding:11px;
+  cursor:pointer;
+}
+
+nav button.active,nav button:hover {
+  background:#087e75;
+}
+
+main {
+  width:94%;
+  max-width:1250px;
+  margin:25px auto;
+}
+
+.page {display:none}
+.page.active {display:block}
+
+.hero {
+  padding:35px;
+  background:linear-gradient(120deg,#123b60,#078579);
+  color:white;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+.hero h2 {
+  font-size:30px;
+  margin-bottom:12px;
+}
+
+.hero p {line-height:1.7}
+
+.hero button {
+  margin-top:20px;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+  margin:18px 0;
+}
+
+.card,.panel {
+  background:white;
+  border-radius:12px;
+  padding:20px;
+  box-shadow:0 3px 12px #1831490d;
+}
+
+.card h3 {font-size:14px;color:var(--muted)}
+.number {
+  font-size:29px;
+  color:var(--teal);
+  font-weight:bold;
+  margin:12px 0;
+}
+
+.panel {margin:18px 0;overflow-x:auto}
+.panel h2,.panel h3 {margin-bottom:15px}
+
+button,.action {
+  cursor:pointer;
+}
+
+.action {
+  background:var(--teal);
+  color:white;
+  border:0;
+  border-radius:7px;
+  padding:12px 18px;
+  font-weight:bold;
+}
+
+.action:hover {background:#075e57}
+
+.secondary {
+  background:#e6f2f0;
+  color:#087e75;
+  border:1px solid #c4e1da;
+  padding:10px 14px;
+  border-radius:7px;
+}
+
+table {
+  border-collapse:collapse;
+  width:100%;
+  min-width:570px;
+}
+
+th,td {
+  text-align:left;
+  padding:13px;
+  border-bottom:1px solid var(--border);
+}
+
+th {background:#eaf2f5}
+
+.status {
+  display:inline-block;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.good {background:#dcf5e6;color:#167341}
+.warn {background:#fff1d5;color:#956000}
+.bad {background:#ffe1e1;color:#a82a2a}
+
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  margin:8px 0 15px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font:inherit;
+}
+
+textarea {min-height:90px}
+
+label {font-weight:bold;font-size:14px}
+
+small,.muted {color:var(--muted)}
+
+.notice {
+  background:#fff6df;
+  color:#795b1d;
+  padding:12px;
+  border-radius:8px;
+  margin:12px 0;
+  line-height:1.5;
+}
+
+.bar {
+  height:12px;
+  background:#e5edf1;
+  border-radius:20px;
+  overflow:hidden;
+  margin:8px 0 16px;
+}
+
+.bar span {
+  display:block;
+  height:100%;
+  background:#0b9b7e;
+  border-radius:20px;
+}
+
+footer {
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  padding:25px;
+  line-height:1.8;
+  margin-top:35px;
+}
+
+#qrcode {
+  margin:20px auto;
+  width:fit-content;
+  padding:12px;
+  background:white;
+}
+
+@media(max-width:650px) {
+  header h1 {font-size:19px}
+  .hero {padding:23px}
+  .hero h2 {font-size:23px}
+  nav button {font-size:12px;padding:9px}
+  main {width:96%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <div class="logo">🌊</div>
+      <div>
+        <h1 data-en="SWASTHYA & SWACHHATA 360"
+            data-ta="ஸ்வஸ்த்யா & ஸ்வச்சதா 360">
+          SWASTHYA & SWACHHATA 360
+        </h1>
+        <p data-en="Smart Governance through Science & Technology"
+           data-ta="அறிவியல் மற்றும் தொழில்நுட்பத்தின் மூலம் சிறந்த நிர்வாகம்">
+          Smart Governance through Science & Technology
+        </p>
+      </div>
+    </div>
+
+    <button class="lang" onclick="changeLanguage()">
+      தமிழ் / English
+    </button>
+  </div>
+</header>
+
+<nav id="navigation">
+  <button class="active" onclick="showPage('home',this)"
+    data-en="Home" data-ta="முகப்பு">Home</button>
+
+  <button onclick="showPage('dashboard',this)"
+    data-en="Dashboard" data-ta="டாஷ்போர்டு">Dashboard</button>
+
+  <button onclick="showPage('water',this)"
+    data-en="Water Quality" data-ta="நீர் தரம்">Water Quality</button>
+
+  <button onclick="showPage('coastal',this)"
+    data-en="Coastal" data-ta="கடலோரம்">Coastal</button>
+
+  <button onclick="showPage('plastic',this)"
+    data-en="Plastic Management" data-ta="பிளாஸ்டிக் மேலாண்மை">Plastic Management</button>
+
+  <button onclick="showPage('lab',this)"
+    data-en="Microplastic Lab" data-ta="மைக்ரோபிளாஸ்டிக் ஆய்வு">Microplastic Lab</button>
+
+  <button onclick="showPage('citizen',this)"
+    data-en="Citizen Portal" data-ta="மக்கள் புகார்">Citizen Portal</button>
+
+  <button onclick="showPage('governance',this)"
+    data-en="Governance" data-ta="நிர்வாகம்">Governance</button>
+
+  <button onclick="showPage('qr',this)"
+    data-en="QR Access" data-ta="QR அணுகல்">QR Access</button>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home">
+
+  <div class="hero">
+    <h2 data-en="Clean Coast. Healthy Community."
+        data-ta="தூய்மையான கடற்கரை. ஆரோக்கியமான சமூகம்.">
+      Clean Coast. Healthy Community.
+    </h2>
+
+    <p data-en="An integrated environmental monitoring and smart governance demonstration platform for coastal protection."
+       data-ta="கடலோர பாதுகாப்பிற்கான ஒருங்கிணைந்த சுற்றுச்சூழல் கண்காணிப்பு மற்றும் சிறந்த நிர்வாகத் தளம்.">
+      An integrated environmental monitoring and smart governance demonstration platform for coastal protection.
+    </p>
+
+    <button class="action" onclick="showPage('dashboard')"
+      data-en="Explore Dashboard" data-ta="டாஷ்போர்டைப் பார்க்க">
+      Explore Dashboard
+    </button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3 data-en="SWASTHYA" data-ta="ஸ்வஸ்த்யா">SWASTHYA</h3>
+      <div class="number">💧</div>
+      <p data-en="Water quality and community awareness"
+         data-ta="நீர் தரம் மற்றும் சமூக விழிப்புணர்வு">
+        Water quality and community awareness
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 data-en="SWACHHATA" data-ta="ஸ்வச்சதா">SWACHHATA</h3>
+      <div class="number">♻️</div>
+      <p data-en="Plastic prevention and coastal cleanliness"
+         data-ta="பிளாஸ்டிக் தடுப்பு மற்றும் கடலோர தூய்மை">
+        Plastic prevention and coastal cleanliness
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 data-en="MICROTRACE 360" data-ta="மைக்ரோட்ரேஸ் 360">
+        MICROTRACE 360
+      </h3>
+      <div class="number">🔬</div>
+      <p data-en="Microplastic screening and laboratory referral"
+         data-ta="மைக்ரோபிளாஸ்டிக் ஆய்வு மற்றும் ஆய்வகப் பரிந்துரை">
+        Microplastic screening and laboratory referral
+      </p>
+    </div>
+
+    <div class="card">
+      <h3 data-en="SMART GOVERNANCE" data-ta="சிறந்த நிர்வாகம்">
+        SMART GOVERNANCE
+      </h3>
+      <div class="number">🏛️</div>
+      <p data-en="Citizen reports and action tracking"
+         data-ta="மக்கள் புகார்கள் மற்றும் நடவடிக்கை கண்காணிப்பு">
+        Citizen reports and action tracking
+      </p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 data-en="Our Working Process"
+        data-ta="எங்கள் செயல்பாட்டு முறை">
+      Our Working Process
+    </h2>
+    <p>
+      01. Monitor → 02. Detect → 03. Report →
+      04. Investigate → 05. Take Action → 06. Follow Up
+    </p>
+  </div>
+
+</section>
+
+<!-- DASHBOARD -->
+<section class="page" id="dashboard">
+
+  <h2 data-en="Environmental Monitoring Dashboard"
+      data-ta="சுற்றுச்சூழல் கண்காணிப்பு டாஷ்போர்டு">
+    Environmental Monitoring Dashboard
+  </h2>
+
+  <div class="notice">
+    DEMONSTRATION MODE – All displayed readings are sample values,
+    not actual environmental measurements.
+    <br>
+    செயல்விளக்க மாதிரி தரவுகள் மட்டுமே. இவை உண்மையான சுற்றுச்சூழல் அளவீடுகள் அல்ல.
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Water pH</h3>
+      <div class="number" id="dashPh">7.2</div>
+      <span class="status good">Demo reading</span>
+    </div>
+
+    <div class="card">
+      <h3>Turbidity</h3>
+      <div class="number" id="dashTurbidity">18 NTU</div>
+      <span class="status warn">Demo reading</span>
+    </div>
+
+    <div class="card">
+      <h3>EC / Conductivity</h3>
+      <div class="number" id="dashEC">4.1</div>
+      <span class="status good">Demo reading</span>
+    </div>
+
+    <div class="card">
+      <h3>Drain Water Level</h3>
+      <div class="number" id="drainStatus">Normal</div>
+      <span class="status good" id="drainBadge">Demo status</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Monitoring Locations</h3>
+    <table>
+      <tr>
+        <th>Station</th>
+        <th>Habitat</th>
+        <th>Record</th>
+      </tr>
+      <tr>
+        <td>CR-01</td>
+        <td>Coral Reef</td>
+        <td>Sample registered</td>
+      </tr>
+      <tr>
+        <td>SG-02</td>
+        <td>Seagrass</td>
+        <td>Monitoring</td>
+      </tr>
+      <tr>
+        <td>NS-03</td>
+        <td>Near-shore</td>
+        <td>Sample registered</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Arduino Alert Demonstration</h3>
+    <p>Simulate the water-level warning before hardware integration.</p>
+    <br>
+    <button class="action" onclick="sensorDemo('normal')">
+      Normal Condition
+    </button>
+    <button class="action" onclick="sensorDemo('alert')">
+      Simulate Blockage Alert
+    </button>
+    <p id="alertMessage" style="margin-top:15px">
+      System waiting for demo input.
+    </p>
+  </div>
+
+</section>
+
+<!-- WATER QUALITY -->
+<section class="page" id="water">
+
+  <h2>Water Quality Monitoring / நீர் தர கண்காணிப்பு</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>pH</h3>
+      <div class="number">7.2</div>
+      <small>Demo value</small>
+    </div>
+    <div class="card">
+      <h3>Turbidity</h3>
+      <div class="number">18 NTU</div>
+      <small>Demo value</small>
+    </div>
+    <div class="card">
+      <h3>EC / TDS</h3>
+      <div class="number">4.1</div>
+      <small>Demo value</small>
+    </div>
+    <div class="card">
+      <h3>Salinity</h3>
+      <div class="number">Demo</div>
+      <small>Sensor integration pending</small>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Water Quality Parameters</h3>
+    <p>
+      pH – Acidity / alkalinity observation<br><br>
+      Turbidity – Water cloudiness<br><br>
+      EC – Electrical conductivity<br><br>
+      TDS – Total dissolved solids<br><br>
+      Salinity – Dissolved salt concentration
+    </p>
+    <div class="notice">
+      Sensor values require calibration and comparison with
+      suitable laboratory measurements. No water-safety
+      certification is provided by this prototype.
+    </div>
+  </div>
+
+</section>
+
+<!-- COASTAL -->
+<section class="page" id="coastal">
+
+  <h2>Coastal Monitoring / கடலோர கண்காணிப்பு</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>CR-01</h3>
+      <div class="number">🪸</div>
+      <p>Coral Reef</p>
+      <span class="status good">Demo station</span>
+    </div>
+
+    <div class="card">
+      <h3>SG-02</h3>
+      <div class="number">🌿</div>
+      <p>Seagrass</p>
+      <span class="status warn">Demo station</span>
+    </div>
+
+    <div class="card">
+      <h3>NS-03</h3>
+      <div class="number">🌊</div>
+      <p>Near-shore</p>
+      <span class="status good">Demo station</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Monitoring Objectives</h3>
+    <ul>
+      <li>Observe coastal water quality.</li>
+      <li>Register water and sediment samples.</li>
+      <li>Record plastic pollution observations.</li>
+      <li>Track follow-up monitoring.</li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- PLASTIC MANAGEMENT -->
+<section class="page" id="plastic">
+
+  <h2>Plastic Waste Management</h2>
+
+  <div class="cards">
+    <div class="card">
+      <div class="number">01</div>
+      <h3>Coarse Screen</h3>
+      <p>Intercept larger plastic debris.</p>
+    </div>
+    <div class="card">
+      <div class="number">02</div>
+      <h3>Fine Screen</h3>
+      <p>Capture some smaller visible fragments.</p>
+    </div>
+    <div class="card">
+      <div class="number">03</div>
+      <h3>Collection Basket</h3>
+      <p>Collect and segregate intercepted waste.</p>
+    </div>
+    <div class="card">
+      <div class="number">04</div>
+      <h3>Blockage Alert</h3>
+      <p>Warn when water level rises.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Process Flow</h3>
+    <p>
+      Waste source → Coarse screen → Fine screen →
+      Collection basket → Segregation → Authorised handling
+    </p>
+    <div class="notice">
+      The ultrasonic sensor indicates a possible rising-water
+      condition. It cannot identify plastic or prove screen blockage.
+    </div>
+  </div>
+
+</section>
+
+<!-- LAB -->
+<section class="page" id="lab">
+
+  <h2>Microplastic Screening & Laboratory Records</h2>
+
+  <div class="panel">
+    <table>
+      <tr>
+        <th>Sample ID</th>
+        <th>Station</th>
+        <th>Sample</th>
+        <th>Stage</th>
+      </tr>
+      <tr>
+        <td>DEMO-001</td>
+        <td>CR-01</td>
+        <td>Water</td>
+        <td>Registered</td>
+      </tr>
+      <tr>
+        <td>DEMO-002</td>
+        <td>SG-02</td>
+        <td>Sediment</td>
+        <td>Screening</td>
+      </tr>
+      <tr>
+        <td>DEMO-003</td>
+        <td>NS-03</td>
+        <td>Water</td>
+        <td>Lab referral</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h3>Laboratory Workflow</h3>
+    <p>
+      Sample collection<br><br>
+      ↓<br><br>
+      Filtration<br><br>
+      ↓<br><br>
+      Microscope observation<br><br>
+      ↓<br><br>
+      Suspected particle recording<br><br>
+      ↓<br><br>
+      Laboratory referral for polymer and associated-metal investigation
+    </p>
+    <div class="notice">
+      Microscope screening alone does not confirm polymer identity
+      or heavy-metal concentration. Appropriate laboratory testing
+      is required.
+    </div>
+  </div>
+
+</section>
+
+<!-- CITIZEN -->
+<section class="page" id="citizen">
+
+  <h2>Citizen Reporting Portal / மக்கள் புகார் தளம்</h2>
+
+  <div class="panel">
+    <p>
+      Report an environmental issue for this demonstration portal.
+    </p>
+
+    <form id="citizenForm">
+
+      <label>Location / இடம்</label>
+      <select id="reportLocation" required>
+        <option value="Ariyankundu">Ariyankundu</option>
+        <option value="Pillaikulam">Pillaikulam</option>
+        <option value="Coral Reef">Coral Reef</option>
+        <option value="Seagrass">Seagrass</option>
+        <option value="Near-shore">Near-shore</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Complaint Type / புகார் வகை</label>
+      <select id="reportType" required>
+        <option>Water Pollution</option>
+        <option>Plastic Waste</option>
+        <option>Drain Blockage</option>
+        <option>Water Shortage</option>
+        <option>Coastal Pollution</option>
+      </select>
+
+      <label>Description / விவரம்</label>
+      <textarea id="reportDescription"
+        maxlength="500"
+        placeholder="Describe the environmental issue"
+        required></textarea>
+
+      <button class="action" type="submit">
+        Submit Report / புகாரைச் சமர்ப்பிக்க
+      </button>
+    </form>
+
+    <p id="formMessage" style="margin-top:15px"></p>
+
+    <div class="notice">
+      Prototype only: this form saves a demonstration record
+      in this browser. It does not send a complaint to any
+      government authority. Do not enter names, phone numbers,
+      addresses or other personal information.
+    </div>
+  </div>
+
+</section>
+
+<!-- GOVERNANCE -->
+<section class="page" id="governance">
+
+  <h2>Governance & Action Tracking</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Report Registration</h3>
+      <div class="number">01</div>
+      <p>Record received</p>
+    </div>
+    <div class="card">
+      <h3>Department Assignment</h3>
+      <div class="number">02</div>
+      <p>Demonstration workflow</p>
+    </div>
+    <div class="card">
+      <h3>Inspection</h3>
+      <div class="number">03</div>
+      <p>Verification required</p>
+    </div>
+    <div class="card">
+      <h3>Follow-up</h3>
+      <div class="number">04</div>
+      <p>Action tracking</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Demonstration Action Register</h3>
+
+    <table>
+      <tr>
+        <th>Record</th>
+        <th>Department</th>
+        <th>Action</th>
+        <th>Status</th>
+      </tr>
+      <tr>
+        <td>DEMO-001</td>
+        <td>Water Management</td>
+        <td>Inspection required</td>
+        <td><span class="status warn">Pending</span></td>
+      </tr>
+      <tr>
+        <td>DEMO-002</td>
+        <td>Waste Management</td>
+        <td>Collection follow-up</td>
+        <td><span class="status good">Demo completed</span></td>
+      </tr>
+    </table>
+
+    <div class="notice">
+      These are fictional workflow records. This portal is not
+      connected to government databases or officials.
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Citizen Demo Submissions</h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Report ID</th>
+            <th>Location</th>
+            <th>Issue</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="governanceReports">
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</section>
+
+<!-- QR -->
+<section class="page" id="qr">
+
+  <h2>Access Our Governance Portal</h2>
+
+  <div class="panel">
+    <p>
+      Enter your published website URL to create a QR code.
+    </p>
+
+    <label>Website URL</label>
+    <input id="siteURL"
+      placeholder="https://username.github.io/swasthya-swachhata-360/">
+
+    <button class="action" onclick="createQR()">
+      Generate QR Code
+    </button>
+
+    <div id="qrcode"></div>
+
+    <p id="qrMessage"></p>
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <h3>SWASTHYA & SWACHHATA 360</h3>
+  <p>MICROTRACE 360 | Smart Coastal Governance</p>
+  <p>Clean Environment • Healthy Community • Smart Governance</p>
+  <small>Student Exhibition Demonstration Platform</small>
+</footer>
+
+<script>
+
+// LANGUAGE MANAGEMENT
+
+let currentLanguage = localStorage.getItem('portalLanguage') || 'en';
+
+function applyLanguage() {
+  document.documentElement.lang = currentLanguage;
+
+  document.querySelectorAll('[data-en]').forEach(element => {
+    element.textContent =
+      element.getAttribute('data-' + currentLanguage);
+  });
+
+  localStorage.setItem('portalLanguage', currentLanguage);
+}
+
+function changeLanguage() {
+  currentLanguage =
+    currentLanguage === 'en' ? 'ta' : 'en';
+
+  applyLanguage();
+}
+
+// PAGE NAVIGATION
+
+function showPage(pageId, button) {
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.remove('active');
+  });
+
+  document.getElementById(pageId).classList.add('active');
+
+  document.querySelectorAll('nav button').forEach(btn => {
+    btn.classList.remove('active');
+  });
+
+  if(button) button.classList.add('active');
+}
+
+// DEMONSTRATION SENSOR VALUES
+
+function sensorDemo(mode) {
+
+  const ph = document.getElementById('dashPh');
+  const turbidity = document.getElementById('dashTurbidity');
+  const ec = document.getElementById('dashEC');
+  const drain = document.getElementById('drainStatus');
+  const badge = document.getElementById('drainBadge');
+  const message = document.getElementById('alertMessage');
+
+  if(mode === 'alert') {
+
+    ph.textContent = '6.2';
+    turbidity.textContent = '35 NTU';
+    ec.textContent = '5.8';
+
+    drain.textContent = 'Warning';
+    badge.textContent = 'Demo alert';
+    badge.className = 'status bad';
+
+    message.textContent =
+      'DEMO ALERT: Rising water level. Inspection required.';
+
+  } else {
+
+    ph.textContent = '7.2';
+    turbidity.textContent = '18 NTU';
+    ec.textContent = '4.1';
+
+    drain.textContent = 'Normal';
+    badge.textContent = 'Demo status';
+    badge.className = 'status good';
+
+    message.textContent =
+      'Normal demonstration condition restored.';
+
+  }
+}
+
+// CITIZEN DEMO REPORTS
+
+function getReports() {
+  try {
+    return JSON.parse(localStorage.getItem('demoReports') || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function renderReports() {
+
+  const tbody = document.getElementById('governanceReports');
+  tbody.replaceChildren();
+
+  getReports().forEach(report => {
+
+    const row = document.createElement('tr');
+
+    [report.id,report.location,report.type,report.status]
+      .forEach(value => {
+        const cell = document.createElement('td');
+        cell.textContent = value;
+        row.appendChild(cell);
+      });
+
+    tbody.appendChild(row);
+  });
+}
+
+document.getElementById('citizenForm')
+.addEventListener('submit', function(event) {
+
+  event.preventDefault();
+
+  const reports = getReports();
+
+  const id = 'DEMO-' +
+    String(Date.now()).slice(-6);
+
+  const report = {
+    id:id,
+    location:document.getElementById('reportLocation').value,
+    type:document.getElementById('reportType').value,
+    description:document.getElementById('reportDescription').value,
+    status:'Pending (Demo)'
+  };
+
+  reports.push(report);
+
+  localStorage.setItem('demoReports',JSON.stringify(reports));
+
+  document.getElementById('formMessage').textContent =
+    'Demonstration report created: ' + id;
+
+  this.reset();
+
+  renderReports();
+});
+
+// QR CODE
+
+function createQR() {
+
+  const url = document.getElementById('siteURL').value.trim();
+
+  if(!/^https:\/\/.+/i.test(url)) {
+    alert('Enter a valid published HTTPS website URL.');
+    return;
+  }
+
+  if(typeof QRCode === 'undefined') {
+    alert('QR library unavailable. Check your internet connection.');
+    return;
+  }
+
+  const area = document.getElementById('qrcode');
+  area.replaceChildren();
+
+  new QRCode(area,{
+    text:url,
+    width:210,
+    height:210
+  });
+
+  document.getElementById('qrMessage').textContent =
+    'QR code generated. Scan to open your website.';
+}
+
+// STARTUP
+
+applyLanguage();
+renderReports();
+
+</script>
+
+</body>
+</html>
